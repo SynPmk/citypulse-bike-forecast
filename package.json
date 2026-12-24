@@ -1,0 +1,23 @@
+{
+  "name": "citypulse-bike-forecast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Citi Bike hourly demand forecasting demo with a MERN API and scikit-learn",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server && npm test -w client",
+    "test:ml": "python -m unittest discover -s ml -p \"test_*.py\""
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.2"
+  }
+}

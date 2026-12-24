@@ -1,0 +1,11 @@
+{
+  "provider": "Citi Bike System Data",
+  "datasetUrl": "https://citibikenyc.com/system-data",
+  "dataUrl": "https://s3.amazonaws.com/tripdata/202611-citibike-tripdata.zip",
+  "month": "202611",
+  "preparedAtUtc": "2026-12-24T15:54:03+00:00",
+  "stationCount": 30,
+  "hourlyRows": 21600,
+  "aggregatedRideCount": 289317,
+  "aggregation": "Top 30 origin stations, hourly pickup counts; no trip-level records retained."
+}

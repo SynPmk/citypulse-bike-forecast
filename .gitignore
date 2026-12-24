@@ -1,0 +1,12 @@
+node_modules/
+client/dist/
+client/public/model.json
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/cache/
+data/raw/
+data/*.zip
+*.log
