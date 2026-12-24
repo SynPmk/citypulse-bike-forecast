@@ -31,7 +31,10 @@ function App() {
     const url = isStaticDemo
       ? `${import.meta.env.BASE_URL}model.json`
       : "/api/model-card";
-    fetch(url, { signal: AbortSignal.timeout(15_000) })
+    fetch(url, {
+      cache: isStaticDemo ? "no-cache" : "default",
+      signal: AbortSignal.timeout(15_000),
+    })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.detail || data.error || "Could not load the model details.");
