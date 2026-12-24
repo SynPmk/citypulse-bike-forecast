@@ -30,7 +30,7 @@ def build_static_model(bundle) -> dict:
         "modelName": "Gradient-boosted regression trees",
         "source": "Citi Bike System Data",
         "sourceUrl": "https://citibikenyc.com/system-data",
-        "dataUrl": bundle.data_month,
+        "dataMonth": bundle.data_month,
         "limitations": [
             "One month of historical trips; this is a pattern explorer, not a live operational forecast.",
             "Only the 20 busiest origin stations in the training period are included.",

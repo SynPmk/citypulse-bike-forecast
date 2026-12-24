@@ -69,8 +69,9 @@ class ForecastModelTests(unittest.TestCase):
         self.assertAlmostEqual(actual, expected, places=10)
 
     def test_export_contains_parameters_not_trip_rows(self):
-        artifact = build_static_model(train_evaluate(self.synthetic_hourly()))
+        artifact = build_static_model(train_evaluate(self.synthetic_hourly(), data_month="202610"))
         self.assertIn("trees", artifact)
+        self.assertEqual(artifact["dataMonth"], "202610")
         self.assertNotIn("hourlyRows", artifact)
         self.assertNotIn("rides", artifact)
         self.assertTrue(all(len(station) == 2 for station in artifact["stations"]))

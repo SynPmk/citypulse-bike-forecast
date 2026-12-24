@@ -96,6 +96,7 @@ function App() {
   }
 
   const metrics = modelCard?.metrics;
+  const modelMonth = formatMonth(modelCard?.dataMonth);
   const comparison = typeof metrics?.maeChangePercent === "number"
     ? `${Math.abs(metrics.maeChangePercent).toFixed(1)}% ${metrics.maeChangePercent >= 0 ? "lower" : "higher"} error than baseline`
     : "Comparison unavailable";
@@ -122,7 +123,7 @@ function App() {
 
         <section className="notice" role="note">
           <span className="notice-icon" aria-hidden="true">i</span>
-          <p><strong>A historical pattern, not a live forecast.</strong> The model uses November 2026 trips. It doesn’t account for weather, service changes, station capacity, or current events.</p>
+          <p><strong>A historical pattern, not a live forecast.</strong> The model uses {modelMonth === "—" ? "a month of historical trips" : `${modelMonth} trips`}. It doesn’t account for weather, service changes, station capacity, or current events.</p>
         </section>
 
         <div className="content-grid">
@@ -233,7 +234,7 @@ function App() {
 
       <footer>
         <span>CITYPULSE <i>/</i> BIKE SHARE DEMAND</span>
-        <span>Model data: {formatMonth(modelCard?.dataMonth)} · Public Citi Bike trip records</span>
+        <span>Model data: {modelMonth} · Public Citi Bike trip records</span>
       </footer>
     </div>
   );
