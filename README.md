@@ -1,22 +1,22 @@
-# CityPulse — Citi Bike Demand Explorer
+# CityPulse : Citi Bike Demand Explorer
 
-CityPulse looks at pickup patterns at busy New York Citi Bike stations. Choose a station and weekday to compare a gradient-boosting estimate with a simple historical average. The public demo runs the model in your browser.
+CityPulse looks at pickup patterns at busy New York Citi Bike stations. Choose a station and weekday to compare a gradient boosting estimate with a simple historical average. The public demo runs the model in your browser.
 
 **[Open the live demo](https://synpmk.github.io/citypulse-bike-forecast/)** · [Source data](https://citibikenyc.com/system-data)
 
-This is a portfolio and learning project, not a live operations system. It uses one month of historical trips; it does not account for weather, station capacity, closures, or current events.
+This is a portfolio and learning project. It uses one month of historical trips.
 
 ## What the model does
 
 - Groups public trip records into hourly pickups for the 30 busiest origin stations.
 - Uses the 20 busiest stations in the training period for the model.
-- Trains gradient-boosted regression trees on station, hour, and weekday patterns.
-- Holds out the last seven days of the month for testing and compares mean absolute error (MAE) against a weekday-and-hour average.
+- Trains gradient boosted regression trees on station, hour, and weekday patterns.
+- Holds out the last seven days of the month for testing and compares mean absolute error (MAE) against a weekday and hour average.
 - Exports only model parameters, station names, and evaluation metadata for browser inference. Raw trip records are not included in the repository or model artifact.
 
 ### Current evaluation
 
-The checked-in aggregate uses November 2026 trips. On the final seven days, the model's MAE was **7.888 rides per station-hour**, compared with **8.079** for the baseline (a **2.37% lower MAE** on this split). The test set contains 3,360 station-hours. This is a modest improvement on one month, not evidence that the model will perform similarly in other months or cities.
+The checked in aggregate uses November 2026 trips. On the final seven days, the model's MAE was **7.888 rides per station-hour**, compared with **8.079** for the baseline (a **2.37% lower MAE** on this split). The test set contains 3,360 station-hours. 
 
 The aggregate covers 30 stations and 21,600 station-hour rows. Training uses the first 23 days; testing uses the last 7. The public page shows the split dates and metrics so the comparison can be checked.
 
@@ -67,5 +67,3 @@ The public workflow refreshes from the latest available monthly archive on its s
 - `ml/`: station-hour aggregation, chronological evaluation, FastAPI service, and model export.
 - `data/hourly_demand.csv`: prepared public aggregate used for reproducible local runs.
 - `compose.yaml`: local MongoDB, API, and model services.
-
-The public page sends no station/day selections to a prediction API; it evaluates the downloaded model in the browser. The local Compose app sends the selected station and weekday to the model service and stores only public model-card metadata, not forecast requests.
